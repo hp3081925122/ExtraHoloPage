@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GuiSorter extends GuiElement {
-    public static ResourceLocation texture = new ResourceLocation(ExtraHoloPage.MODID, "textures/gui/back.png");
+    public static ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(ExtraHoloPage.MODID, "textures/gui/back.png");
     public MaterialSorter focusSorter;
     public Runnable updateGroups;
     public GuiFilter guiFilter;

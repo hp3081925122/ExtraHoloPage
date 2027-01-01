@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import se.mickelus.mutil.gui.GuiElement;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloSchematicGui;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloVariantDetailGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloSchematicGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloVariantDetailGui;
 import se.mickelus.tetra.module.schematic.OutcomePreview;
 
 import java.util.function.Consumer;

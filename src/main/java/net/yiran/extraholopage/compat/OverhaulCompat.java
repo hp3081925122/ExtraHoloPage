@@ -3,6 +3,7 @@ package net.yiran.extraholopage.compat;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -37,10 +38,10 @@ public class OverhaulCompat {
 
             for (Map.Entry<String, ContextData> contextDataEntry : getContextData(data).entrySet()) {
                 if (contextDataEntry.getValue().attributes != null) {
-                    for (Map.Entry<Attribute, AttributeModifier> entry : contextDataEntry.getValue().attributes.entries()) {
+                    for (Map.Entry<Holder<Attribute>, AttributeModifier> entry : contextDataEntry.getValue().attributes.entries()) {
                         computeGroup(
                                 tooltipShowMap,
-                                getValue(translatable(entry.getKey().getDescriptionId(), color1), TooltipHandler.INSTANCE.get().getAttributeModifierValue(entry.getValue())),
+                                getValue(translatable(entry.getKey().value().getDescriptionId(), color1), TooltipHandler.INSTANCE.get().getAttributeModifierValue(entry.getValue())),
                                 contextDataEntry.getKey()
                         );
                     }

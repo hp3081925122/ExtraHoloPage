@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GuiFilter extends GuiElement {
-    public static ResourceLocation texture = new ResourceLocation(ExtraHoloPage.MODID, "textures/gui/back.png");
+    public static ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(ExtraHoloPage.MODID, "textures/gui/back.png");
     public MaterialFilter focusFiler;
     public GuiFilter afterFilter;
     public Runnable updateGroups;

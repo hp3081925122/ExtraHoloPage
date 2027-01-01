@@ -10,8 +10,8 @@ import se.mickelus.mutil.gui.animation.Applier;
 import se.mickelus.mutil.gui.animation.KeyframeAnimation;
 import se.mickelus.tetra.gui.GuiColors;
 import se.mickelus.tetra.gui.stats.sorting.IStatSorter;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloVariantItemGui;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloVariantMajorItemGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloVariantItemGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloVariantMajorItemGui;
 import se.mickelus.tetra.module.schematic.OutcomePreview;
 import se.mickelus.tetra.module.schematic.SchematicType;
 

@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import se.mickelus.mutil.gui.GuiClickable;
 import se.mickelus.mutil.gui.GuiStringOutline;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloVariantItemGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloVariantItemGui;
 
 @Mixin(HoloVariantItemGui.class)
 public class HoloVariantItemGuiMixin extends GuiClickable {

@@ -6,10 +6,9 @@ import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.client.event.RenderTooltipEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import se.mickelus.tetra.data.DataManager;
 import se.mickelus.tetra.module.schematic.OutcomeDefinition;
 import se.mickelus.tetra.module.schematic.SchematicDefinition;
@@ -52,7 +51,7 @@ public class SpecialMaterialTooltipHandler {
         }
         Set<SchematicDefinition> schematics = new HashSet<>();
         SpecialMaterialPredicatesMap.forEach((itemPredicate, schematicDefinition) -> {
-            if (itemPredicate.matches(event.getItemStack()))
+            if (itemPredicate.test(event.getItemStack()))
                 schematics.add(schematicDefinition);
         });
         if (schematics.isEmpty()) return;

@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import se.mickelus.mutil.gui.GuiElement;
 import se.mickelus.mutil.gui.impl.GuiHorizontalLayoutGroup;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloMaterialDetailGui;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloMaterialListGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.material.HoloMaterialDetailGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.material.HoloMaterialListGui;
 import se.mickelus.tetra.module.data.MaterialData;
 
 import java.util.List;

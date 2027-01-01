@@ -5,15 +5,15 @@ import net.minecraft.world.item.ItemStack;
 import se.mickelus.tetra.items.modular.IModularItem;
 import se.mickelus.tetra.items.modular.impl.holo.gui.HoloRootBaseGui;
 import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloBreadcrumbsGui;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloMaterialListGui;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloSchematicGui;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloSchematicListGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.material.HoloMaterialListGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloSchematicGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloSchematicListGui;
 import se.mickelus.tetra.module.SchematicRegistry;
 import se.mickelus.tetra.module.schematic.OutcomePreview;
 import se.mickelus.tetra.module.schematic.UpgradeSchematic;
 
-import javax.annotation.Nullable;
 import java.util.LinkedList;
+import javax.annotation.Nullable;
 
 public class ExtraHoloRootGui  extends HoloRootBaseGui {
     private final HoloBreadcrumbsGui breadcrumbs;
@@ -123,7 +123,7 @@ public class ExtraHoloRootGui  extends HoloRootBaseGui {
 
     private void onSchematicSelect(UpgradeSchematic schematic) {
         this.schematic = schematic;
-        this.schematicView.update(this.item, this.slot, schematic);
+        this.schematicView.update(this.itemStack, this.slot, schematic);
         this.schematicView.setVisible(true);
         this.openVariant = null;
         this.schematicView.openVariant((OutcomePreview)null);
@@ -161,7 +161,7 @@ public class ExtraHoloRootGui  extends HoloRootBaseGui {
         LinkedList<String> result = new LinkedList();
         if (this.item != null) {
             result.add(I18n.get("tetra.holo.craft.breadcrumb.root"));
-            result.add(I18n.get("tetra.holo.craft." + this.item.getItem().toString()));
+            result.add(I18n.get("tetra.holo.craft." + ExtraHoloItemsGui.getItemKey(this.item.getItem())));
             if (this.slot != null) {
                 result.add(this.getSlotName());
             }

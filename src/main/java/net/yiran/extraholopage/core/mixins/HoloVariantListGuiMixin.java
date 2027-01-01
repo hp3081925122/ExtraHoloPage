@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import se.mickelus.mutil.gui.GuiElement;
 import se.mickelus.mutil.gui.impl.GuiHorizontalLayoutGroup;
 import se.mickelus.tetra.gui.stats.sorting.IStatSorter;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloVariantListGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloVariantListGui;
 import se.mickelus.tetra.module.schematic.OutcomePreview;
 
 import java.util.List;
@@ -69,10 +69,12 @@ public class HoloVariantListGuiMixin {
     private void ccc(OutcomePreview preview, CallbackInfoReturnable<Boolean> cir) {
         if (filter.isEmpty()) {
             cir.setReturnValue(true);
+            return;
         }
 
         if (filterCategory) {
             cir.setReturnValue(preview.category.contains(filter));
+            return;
         }
 
         cir.setReturnValue(JECHCompat.contains(preview.variantName.toLowerCase(), filter));

@@ -7,7 +7,7 @@ import se.mickelus.mutil.gui.GuiString;
 import se.mickelus.mutil.gui.GuiStringSmall;
 import se.mickelus.mutil.gui.animation.Applier;
 import se.mickelus.mutil.gui.animation.KeyframeAnimation;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloMaterialItemGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.material.HoloMaterialItemGui;
 import se.mickelus.tetra.module.data.MaterialData;
 
 import java.util.Arrays;

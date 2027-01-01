@@ -1,7 +1,7 @@
 package net.yiran.extraholopage.api.event;
 
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
 import se.mickelus.tetra.module.data.MaterialData;
 
 import java.util.List;

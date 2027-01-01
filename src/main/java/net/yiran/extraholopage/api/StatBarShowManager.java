@@ -8,7 +8,7 @@ import se.mickelus.tetra.items.modular.impl.ModularBladedItem;
 import se.mickelus.tetra.items.modular.impl.ModularDoubleHeadedItem;
 import se.mickelus.tetra.items.modular.impl.ModularSingleHeadedItem;
 import se.mickelus.tetra.items.modular.impl.bow.ModularBowItem;
-import se.mickelus.tetra.items.modular.impl.crossbow.ModularCrossbowItem;
+import se.mickelus.tetra.items.modular.impl.crossbow.ModularCrossbowItemImpl;
 import se.mickelus.tetra.items.modular.impl.shield.ModularShieldItem;
 
 import java.util.*;
@@ -23,12 +23,12 @@ public class StatBarShowManager {
 
     public StatBarShowManager() {
         addItemInGroup("bow", ModularBowItem.instance);
-        addItemInGroup("crossbow", ModularCrossbowItem.instance);
-        addItemInGroup("ranged", ModularBowItem.instance, ModularCrossbowItem.instance);
+        addItemInGroup("crossbow", ModularCrossbowItemImpl.instance);
+        addItemInGroup("ranged", ModularBowItem.instance, ModularCrossbowItemImpl.instance);
         addItemInGroup("weapon", ModularBladedItem.instance, ModularDoubleHeadedItem.instance, ModularSingleHeadedItem.instance);
         addItemInGroup("shield", ModularShieldItem.instance);
 
-        registerAllowWithGroup("weapon", "tetra.stats.speed", "tetra.stats.attack_damage");
+        registerAllowWithGroup("weapon", "tetra.stats.attack_speed", "tetra.stats.attack_damage");
         registerAllowWithGroup("shield", "tetra.stats.blocking_reflect");
         registerAllowWithGroup("ranged", "tetra.stats.spread", "tetra.stats.draw_speed", "tetra.stats.draw_strength");
         //registerSimplyHandle("tetra.stats.throwable", checkItem -> ShowResult.SUCCESS);

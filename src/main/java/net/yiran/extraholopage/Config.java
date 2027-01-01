@@ -1,48 +1,48 @@
 package net.yiran.extraholopage;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Config {
-    public static final ForgeConfigSpec SPEC;
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+    public static final ModConfigSpec SPEC;
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    public static final ForgeConfigSpec.ConfigValue<Boolean> HOLO_SHOW_ALL_RARITY;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_STATBAR_SHOW_CONTROL;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> IGNORE_HOLO_ITEM;
-    public static final ForgeConfigSpec.ConfigValue<Integer> HOLO_MATERIAL_LINE;
-    public static final ForgeConfigSpec.ConfigValue<Integer> HOLO_MODULE_LINE;
-    public static final ForgeConfigSpec.ConfigValue<Integer> SHOW_FILTER_AND_SORTER_ELEMENTS;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_MATERIAL_DATA_HOLO;
-    public static final ForgeConfigSpec.ConfigValue<Integer> MODIFY_IMPROVEMENT_SPACING;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_MATERIAL_TOOLTIP;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_ALLOWS_SHOW_TOOLTIP;
-    public static final ForgeConfigSpec.ConfigValue<List<String>> HIDE_MATERIAL_KEYS;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_SPECIAL_MATERIAL_TOOLTIP;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_SCROLL_TOOLTIP;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_NEED_ADVANCED_TOOLTIP;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_REQUIRED_TOOL;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_DURABILITY;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_SOURCE;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_CATEGORY;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_BASIC;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_XP_COST;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_EFFECTS;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_ATTRIBUTES;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_ASPECTS;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_IMPROVEMENTS;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_TOOL_LEVEL;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SHOW_INTEGRITY_INFO;
-    public static final ForgeConfigSpec.ConfigValue<Integer> PROGRESS_BAR_SIZE;
-    public static final ForgeConfigSpec.ConfigValue<Integer> PROGRESS_SHOW_TICK;
-    public static final ForgeConfigSpec.ConfigValue<String> PROGRESS_STYLE;
-    public static final ForgeConfigSpec.ConfigValue<Integer> COLOR_1;
-    public static final ForgeConfigSpec.ConfigValue<Integer> COLOR_2;
-    public static final ForgeConfigSpec.ConfigValue<Integer> COLOR_3;
-    public static final ForgeConfigSpec.ConfigValue<Integer> COLOR_GOOD;
-    public static final ForgeConfigSpec.ConfigValue<Integer> COLOR_BAD;
+    public static final ModConfigSpec.ConfigValue<Boolean> HOLO_SHOW_ALL_RARITY;
+    public static final ModConfigSpec.ConfigValue<Boolean> ENABLE_STATBAR_SHOW_CONTROL;
+    public static final ModConfigSpec.ConfigValue<Boolean> IGNORE_HOLO_ITEM;
+    public static final ModConfigSpec.ConfigValue<Integer> HOLO_MATERIAL_LINE;
+    public static final ModConfigSpec.ConfigValue<Integer> HOLO_MODULE_LINE;
+    public static final ModConfigSpec.ConfigValue<Integer> SHOW_FILTER_AND_SORTER_ELEMENTS;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_MATERIAL_DATA_HOLO;
+    public static final ModConfigSpec.ConfigValue<Integer> MODIFY_IMPROVEMENT_SPACING;
+    public static final ModConfigSpec.ConfigValue<Boolean> ENABLE_MATERIAL_TOOLTIP;
+    public static final ModConfigSpec.ConfigValue<Boolean> ENABLE_ALLOWS_SHOW_TOOLTIP;
+    public static final ModConfigSpec.ConfigValue<List<String>> HIDE_MATERIAL_KEYS;
+    public static final ModConfigSpec.ConfigValue<Boolean> ENABLE_SPECIAL_MATERIAL_TOOLTIP;
+    public static final ModConfigSpec.ConfigValue<Boolean> ENABLE_SCROLL_TOOLTIP;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_NEED_ADVANCED_TOOLTIP;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_REQUIRED_TOOL;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_DURABILITY;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_SOURCE;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_CATEGORY;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_BASIC;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_XP_COST;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_EFFECTS;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_ATTRIBUTES;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_ASPECTS;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_IMPROVEMENTS;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_TOOL_LEVEL;
+    public static final ModConfigSpec.ConfigValue<Boolean> SHOW_INTEGRITY_INFO;
+    public static final ModConfigSpec.ConfigValue<Integer> PROGRESS_BAR_SIZE;
+    public static final ModConfigSpec.ConfigValue<Integer> PROGRESS_SHOW_TICK;
+    public static final ModConfigSpec.ConfigValue<String> PROGRESS_STYLE;
+    public static final ModConfigSpec.ConfigValue<Integer> COLOR_1;
+    public static final ModConfigSpec.ConfigValue<Integer> COLOR_2;
+    public static final ModConfigSpec.ConfigValue<Integer> COLOR_3;
+    public static final ModConfigSpec.ConfigValue<Integer> COLOR_GOOD;
+    public static final ModConfigSpec.ConfigValue<Integer> COLOR_BAD;
 
     static {
         HOLO_SHOW_ALL_RARITY = BUILDER

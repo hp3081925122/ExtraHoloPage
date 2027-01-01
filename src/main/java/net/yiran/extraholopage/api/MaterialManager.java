@@ -1,6 +1,6 @@
 package net.yiran.extraholopage.api;
 
-import net.minecraftforge.common.ToolActions;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.yiran.extraholopage.util.MaterialFilter;
 import net.yiran.extraholopage.util.MaterialSorter;
 import se.mickelus.tetra.TetraToolActions;
@@ -29,7 +29,7 @@ public class MaterialManager {
         registerSorter(materialData -> materialData.experienceCost, "ehp.sorter.experienceCost");
         registerSorter(materialData -> materialData.requiredTools == null ? 0 : materialData.requiredTools.getLevel(TetraToolActions.hammer), "ehp.sorter.requiredTools.hammer");
         registerSorter(materialData -> materialData.requiredTools == null ? 0 : materialData.requiredTools.getLevel(TetraToolActions.cut), "ehp.sorter.requiredTools.cut");
-        registerSorter(materialData -> materialData.requiredTools == null ? 0 : materialData.requiredTools.getLevel(ToolActions.AXE_DIG), "ehp.sorter.requiredTools.axe");
+        registerSorter(materialData -> materialData.requiredTools == null ? 0 : materialData.requiredTools.getLevel(ItemAbilities.AXE_DIG), "ehp.sorter.requiredTools.axe");
 
         registerFilter(MaterialFilter.NONE);
         registerFilter(materialData -> !materialData.effects.getValues().isEmpty(), "ehp.filter.hasEffect");

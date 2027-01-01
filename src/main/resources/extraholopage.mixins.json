@@ -2,14 +2,9 @@
   "required": true,
   "minVersion": "0.8",
   "package": "net.yiran.extraholopage.core.mixins",
-  "refmap": "extraholopage.refmap.json",
-  "compatibilityLevel": "JAVA_17",
-  "mixins": [
-    "GuiElementMixin",
-    "HoloMaterialDetailGuiMixin",
-    "HoloVariantDetailGuiMixin$MaterialWrapper"
-  ],
+  "compatibilityLevel": "JAVA_21",
   "client": [
+    "GuiElementMixin",
     "GuiSchematicListMixin",
     "GuiStatBarMixin",
     "HoloGuiMixin",
@@ -17,9 +12,11 @@
     "HoloImprovementVariantGuiMixin",
     "HoloItemGuiMixin",
     "HoloMaterialApplicableMixin",
+    "HoloMaterialDetailGuiMixin",
     "HoloMaterialListGuiMixin",
     "HoloPageMixin",
     "HoloSchematicGuiMixin",
+    "HoloVariantDetailGuiMixin$MaterialWrapper",
     "HoloVariantItemGuiMixin",
     "HoloVariantListGuiMixin",
     "StatBarStoreMixin",

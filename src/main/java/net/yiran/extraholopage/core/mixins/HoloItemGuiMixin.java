@@ -1,7 +1,6 @@
 package net.yiran.extraholopage.core.mixins;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.world.item.ItemStack;
 import net.yiran.extraholopage.core.IHoloItemGui;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,8 +14,7 @@ import se.mickelus.mutil.gui.GuiClickable;
 import se.mickelus.mutil.gui.GuiElement;
 import se.mickelus.mutil.gui.GuiTexture;
 import se.mickelus.mutil.gui.animation.GuiAnimation;
-import se.mickelus.tetra.items.modular.IModularItem;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloItemGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.item.HoloItemGui;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -40,8 +38,8 @@ public class HoloItemGuiMixin extends GuiClickable implements IHoloItemGui {
     private List<GuiAnimation> blurAnimations;
     private GuiElement labelGroup;
 
-    @Inject(method = "<init>(IILse/mickelus/tetra/items/modular/IModularItem;Lnet/minecraft/world/item/ItemStack;ILjava/lang/Runnable;Ljava/util/function/Consumer;)V", at = @At("RETURN"))
-    private void ehp$mixin(int x, int y, IModularItem item, ItemStack itemStack, int textureIndex, Runnable onSelect, Consumer onSlotSelect, CallbackInfo ci, @Local(name = "labelGroup") GuiElement labelGroup) {
+    @Inject(method = "<init>", at = @At("RETURN"))
+    private void ehp$mixin(CallbackInfo ci, @Local(name = "labelGroup") GuiElement labelGroup) {
         this.labelGroup = labelGroup;
     }
 

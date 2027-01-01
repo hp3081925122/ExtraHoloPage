@@ -3,7 +3,7 @@ package net.yiran.extraholopage.core;
 import se.mickelus.mutil.gui.GuiElement;
 import se.mickelus.mutil.gui.GuiTexture;
 import se.mickelus.mutil.gui.animation.GuiAnimation;
-import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloItemGui;
+import se.mickelus.tetra.items.modular.impl.holo.gui.craft.item.HoloItemGui;
 
 import java.util.List;
 

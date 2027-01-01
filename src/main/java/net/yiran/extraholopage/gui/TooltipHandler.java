@@ -3,18 +3,19 @@ package net.yiran.extraholopage.gui;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.Multimap;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.ToolAction;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.ItemAbility;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.yiran.extraholopage.Config;
 import net.yiran.extraholopage.KeyMappingHandler;
 import net.yiran.extraholopage.api.TooltipRegistries;
@@ -62,8 +63,7 @@ public class TooltipHandler {
     public boolean showNeedAdvancedTooltip;
 
     @SubscribeEvent
-    public void onTick(TickEvent.ClientTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) return;
+    public void onTick(ClientTickEvent.Pre event) {
         lastScrolledTick--;
         if (isSelected) {
             isSelected = false;
@@ -100,10 +100,10 @@ public class TooltipHandler {
     }
 
     @SubscribeEvent
-    public void onMouseScrolled(ScreenEvent.MouseScrolled event) {
+    public void onMouseScrolled(ScreenEvent.MouseScrolled.Pre event) {
         if (!isSelected) return;
         lastScrolledTick = 20;
-        scrollDelta -= Math.min(0, (int) (event.getScrollDelta() * 8));
+        scrollDelta -= Math.min(0, (int) (event.getScrollDeltaY() * 8));
         event.setCanceled(true);
     }
 
@@ -116,9 +116,9 @@ public class TooltipHandler {
                 .entrySet()
                 .stream()
                 .filter(this::filterHide)
-                .filter(d -> d.getValue().material.getPredicate() != null && d.getValue().material.getPredicate().matches(event.getItemStack()))
+                .filter(d -> d.getValue().material.getPredicate() != null && d.getValue().material.getPredicate().test(event.getItemStack()))
                 .collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey));
-        //List<MaterialData> pMaterialData = DataManager.instance.materialData.getData().values().stream().filter(d -> d.material.getPredicate() != null && d.material.getPredicate().matches(event.getItemStack())).toList();
+        // 同一物品匹配多种材料时，按页显示属性。
 
         List<MaterialData> pMaterialData = map.keySet().stream().toList();
 
@@ -187,7 +187,7 @@ public class TooltipHandler {
             addAspectsTooltip(toolTip, materialData.aspects);
         if (Config.SHOW_IMPROVEMENTS.get())
             addImprovementsTooltip(toolTip, materialData.improvements);
-        MinecraftForge.EVENT_BUS.post(new MaterialTooltipGetterEvent(toolTip, materialData));
+        NeoForge.EVENT_BUS.post(new MaterialTooltipGetterEvent(toolTip, materialData));
         return toolTip;
     }
 
@@ -216,32 +216,32 @@ public class TooltipHandler {
         }
     }
 
-    public void addAttributeTooltip(List<Component> toolTip, Multimap<Attribute, AttributeModifier> attributes) {
+    public void addAttributeTooltip(List<Component> toolTip, Multimap<Holder<Attribute>, AttributeModifier> attributes) {
         if (attributes == null) return;
         if (attributes.isEmpty()) return;
         toolTip.add(addPrefix(translatable("tetra.holo.craft.materials.stat.attributes", color1)));
         int index = attributes.values().size();
-        for (Map.Entry<Attribute, AttributeModifier> entry : attributes.entries()) {
-            toolTip.add(addHeadTooltip(--index, translatable(entry.getKey().getDescriptionId(), color1), getAttributeModifierValue(entry.getValue())));
+        for (Map.Entry<Holder<Attribute>, AttributeModifier> entry : attributes.entries()) {
+            toolTip.add(addHeadTooltip(--index, translatable(entry.getKey().value().getDescriptionId(), color1), getAttributeModifierValue(entry.getValue())));
         }
     }
 
     public MutableComponent getAttributeModifierValue(AttributeModifier modifier) {
-        int color = modifier.getAmount() > 0 ? color_good : color_bad;
-        if (modifier.getOperation().toValue() == 0) {
-            return literal(String.valueOf(modifier.getAmount()), color);
+        int color = modifier.amount() > 0 ? color_good : color_bad;
+        if (modifier.operation() == AttributeModifier.Operation.ADD_VALUE) {
+            return literal(String.valueOf(modifier.amount()), color);
         } else {
-            return literal(modifier.getAmount() * 100 + "%", color);
+            return literal(modifier.amount() * 100 + "%", color);
         }
     }
 
     public void addRequiredToolTooltip(List<Component> toolTip, ToolData toolData) {
         if (toolData == null) return;
-        Map<ToolAction, Float> levelMap = toolData.levelMap;
+        Map<ItemAbility, Float> levelMap = toolData.levelMap;
         if (levelMap.isEmpty()) return;
         toolTip.add(addPrefix(translatable("tetra.holo.craft.materials.stat.requiredTools", color1)));
         int index = levelMap.size();
-        for (Map.Entry<ToolAction, Float> entry : toolData.levelMap.entrySet()) {
+        for (Map.Entry<ItemAbility, Float> entry : toolData.levelMap.entrySet()) {
             toolTip.add(addHeadTooltip(--index, translatable("tetra.tool." + entry.getKey().name(), color1), literal(entry.getValue().toString(), color1)));
         }
     }

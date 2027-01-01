@@ -9,7 +9,7 @@ import se.mickelus.mutil.gui.GuiElement;
 
 import java.util.List;
 
-@Mixin(targets = "se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloVariantDetailGui$MaterialWrapper",remap = false)
+@Mixin(targets = "se.mickelus.tetra.items.modular.impl.holo.gui.craft.schematic.HoloVariantDetailGui$MaterialWrapper",remap = false)
 public abstract class HoloVariantDetailGuiMixin$MaterialWrapper extends GuiElement{
     public HoloVariantDetailGuiMixin$MaterialWrapper(int x, int y, int width, int height) {
         super(x, y, width, height);

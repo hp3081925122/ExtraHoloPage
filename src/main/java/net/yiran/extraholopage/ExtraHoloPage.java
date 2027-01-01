@@ -1,11 +1,12 @@
 package net.yiran.extraholopage;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.yiran.extraholopage.compat.CompatHandler;
 import net.yiran.extraholopage.gui.MaterialTooltipHelper;
 import net.yiran.extraholopage.gui.ScrollTooltipHandler;
@@ -16,20 +17,18 @@ import org.apache.logging.log4j.Logger;
 
 import static net.yiran.extraholopage.gui.ComponentHelper.literal;
 
-@Mod(ExtraHoloPage.MODID)
-@SuppressWarnings({"all", "removal"})
+@Mod(value = ExtraHoloPage.MODID, dist = Dist.CLIENT)
 public class ExtraHoloPage {
     public static final String MODID = "extraholopage";
     public static final String CLIENT_CONFIG = "extraholopage-client.toml";
     public static Logger LOGGER = LogManager.getLogger();
 
-    public ExtraHoloPage() {
-        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+    public ExtraHoloPage(IEventBus bus, ModContainer container) {
         bus.addListener(CompatHandler::onClientSetup);
         bus.addListener(this::onCommonSetup);
         bus.addListener(KeyMappingHandler::onRegisterKeyMapping);
-        MinecraftForge.EVENT_BUS.addListener(KeyMappingHandler::onClientTick);
-        FMLJavaModLoadingContext.get().registerConfig(
+        NeoForge.EVENT_BUS.addListener(KeyMappingHandler::onClientTick);
+        container.registerConfig(
                 ModConfig.Type.CLIENT,
                 Config.SPEC,
                 CLIENT_CONFIG
@@ -38,16 +37,16 @@ public class ExtraHoloPage {
 
     public void onCommonSetup(FMLCommonSetupEvent event) {
         if (Config.ENABLE_SCROLL_TOOLTIP.get()) {
-            MinecraftForge.EVENT_BUS.register(ScrollTooltipHandler.INSTANCE.get());
+            NeoForge.EVENT_BUS.register(ScrollTooltipHandler.INSTANCE.get());
             ScrollTooltipHandler.init();
         }
         if (Config.ENABLE_SPECIAL_MATERIAL_TOOLTIP.get()) {
-            MinecraftForge.EVENT_BUS.register(SpecialMaterialTooltipHandler.INSTANCE.get());
+            NeoForge.EVENT_BUS.register(SpecialMaterialTooltipHandler.INSTANCE.get());
             SpecialMaterialTooltipHandler.INSTANCE.get().init();
         }
         if (Config.ENABLE_MATERIAL_TOOLTIP.get()) {
             TooltipHandler tooltipHandler = TooltipHandler.INSTANCE.get();
-            MinecraftForge.EVENT_BUS.register(tooltipHandler);
+            NeoForge.EVENT_BUS.register(tooltipHandler);
             if (Config.COLOR_1.get() != 0)
                 MaterialTooltipHelper.color1 = Config.COLOR_1.get();
             if (Config.COLOR_2.get() != 0) {

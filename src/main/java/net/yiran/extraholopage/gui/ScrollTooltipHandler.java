@@ -10,8 +10,8 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import se.mickelus.tetra.blocks.scroll.ScrollData;
 import se.mickelus.tetra.blocks.scroll.ScrollItem;
 import se.mickelus.tetra.data.DataManager;
@@ -104,7 +104,7 @@ public class ScrollTooltipHandler {
     }
 
     public void onSchematicReload() {
-        LogUtils.getLogger().debug("onSchematicReload-开始解析全部原理图");
+        LogUtils.getLogger().debug("Reloading schematic requirements");
         locked2Schematic.clear();
         for (SchematicDefinition value : DataManager.instance.schematicData.getData().values()) {
             for (String string : getLocked(value.requirement)) {
@@ -114,7 +114,7 @@ public class ScrollTooltipHandler {
                 schematic2module.put(value, string);
             }
         }
-        LogUtils.getLogger().debug("onSchematicReload-locked数量：{}", schematic2module.size());
+        LogUtils.getLogger().debug("Found {} schematic module requirements", schematic2module.size());
     }
 
     @SubscribeEvent
@@ -122,7 +122,7 @@ public class ScrollTooltipHandler {
         ItemStack stack = event.getItemStack();
         if (!stack.is(ScrollItem.instance)) return;
         Set<String> strings = new HashSet<>();
-        ScrollData.read(stack).schematics
+        ScrollData.getOrEmpty(stack).schematics()
                 .stream()
                 .map(ResourceLocation::toString)
                 .map(locked2Schematic::get)
